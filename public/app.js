@@ -23,8 +23,7 @@
     schemeId: null,
     loading: false,
     connectionLost: false,
-    lastTotal: null,
-    priceRendered: false,
+    swapDirection: 0,
   };
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -45,6 +44,8 @@
     navToggle: $('[data-nav-toggle]'),
     header: $('[data-header]'),
     progress: $('#page-progress'),
+    campusImage: $('.campus-media > img'),
+    heroArt: $('.hero-art'),
     navLinks: $$('#main-nav a'),
   };
 
@@ -58,14 +59,16 @@
     wifiOff: '<path d="M3 4l18 16M8.5 8.7A12 12 0 0 1 20 9.3M3.5 9.3a14 14 0 0 1 3.2-.9M6.7 13a9 9 0 0 1 2.6-.7M10 16.5a4 4 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /><circle cx="12" cy="20" r="1" fill="currentColor" />',
   };
 
+  const idr = new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0,
+  });
+
   function money(amount, { free = 'FREE' } = {}) {
     if (!Number.isFinite(Number(amount))) return '—';
     if (Number(amount) === 0) return free;
-    return new Intl.NumberFormat('id-ID', {
-      style: 'currency',
-      currency: 'IDR',
-      maximumFractionDigits: 0,
-    }).format(Number(amount));
+    return idr.format(Number(amount));
   }
 
   function localDateKey(date = new Date()) {
@@ -136,7 +139,7 @@
         const active = level.id === state.levelId;
         const start = level.startingUangPangkal;
         return `
-          <button class="level-card${active ? ' is-active' : ''}" type="button" data-level="${level.id}" aria-pressed="${active}" style="--accent:${level.accent}">
+          <button class="level-card${active ? ' is-active' : ''}" type="button" data-level="${level.id}" data-reveal aria-pressed="${active}" style="--accent:${level.accent};--delay:${index * 65}ms">
             <span class="level-top">
               <span class="level-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">${iconFor(level.id)}</svg>
@@ -153,16 +156,53 @@
           </button>`;
       })
       .join('');
+    observeReveal($$('.level-card', el.levelsGrid));
   }
 
   function renderLevelTabs() {
     if (!el.levelTabs) return;
-    el.levelTabs.innerHTML = state.data.levels
-      .map((level) => {
-        const active = level.id === state.levelId;
-        return `<button type="button" role="tab" aria-selected="${active}" class="${active ? 'is-active' : ''}" data-level-tab="${level.id}">${level.name}</button>`;
-      })
-      .join('');
+    const signature = state.data.levels.map((level) => `${level.id}:${level.name}`).join('|');
+    const rebuilt = el.levelTabs.dataset.signature !== signature;
+
+    if (rebuilt) {
+      el.levelTabs.innerHTML =
+        '<span class="level-tab-indicator" aria-hidden="true"></span>' +
+        state.data.levels
+          .map((level) => {
+            const active = level.id === state.levelId;
+            return `<button type="button" role="tab" aria-selected="${active}" class="${active ? 'is-active' : ''}" data-level-tab="${level.id}">${level.name}</button>`;
+          })
+          .join('');
+      el.levelTabs.dataset.signature = signature;
+    } else {
+      $$('[data-level-tab]', el.levelTabs).forEach((tab) => {
+        const active = tab.dataset.levelTab === state.levelId;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    requestAnimationFrame(() => moveLevelIndicator(!rebuilt));
+  }
+
+  function moveLevelIndicator(animate = true) {
+    if (!el.levelTabs) return;
+    const indicator = $('.level-tab-indicator', el.levelTabs);
+    const active = $('[data-level-tab].is-active', el.levelTabs);
+    if (!indicator || !active) return;
+    const left = active.offsetLeft;
+    const width = active.offsetWidth;
+
+    if (!animate) {
+      indicator.style.transition = 'none';
+      indicator.style.width = `${width}px`;
+      indicator.style.transform = `translate3d(${left}px, 0, 0)`;
+      void indicator.offsetWidth;
+      indicator.style.transition = '';
+    } else {
+      indicator.style.width = `${width}px`;
+      indicator.style.transform = `translate3d(${left}px, 0, 0)`;
+    }
   }
 
   function renderTierChips() {
@@ -201,7 +241,7 @@
 
   function breakdownMarkup(tier) {
     return (tier.breakdown || [])
-      .map((row) => `<li><span>${row.label.replace(/\+/g, '\u00A0+\u00A0')}</span><strong>${money(row.amount, { free: 'FREE' })}</strong></li>`)
+      .map((row, index) => `<li><span>${row.label.replace(/\+/g, '\u00A0+\u00A0')}</span><strong data-amount="${row.amount}" data-amount-key="breakdown-${index}">${money(row.amount, { free: 'FREE' })}</strong></li>`)
       .join('');
   }
 
@@ -211,7 +251,7 @@
     }
     return level.recurring
       .map(
-        (row) => `<li><span>${row.label}<small>${row.period === 'sekali' ? 'sekali\u00A0bayar' : `per\u00A0${row.period}`}</small></span><strong>${money(row.amount)}</strong></li>`
+        (row, index) => `<li><span>${row.label}<small>${row.period === 'sekali' ? 'sekali\u00A0bayar' : `per\u00A0${row.period}`}</small></span><strong data-amount="${row.amount}" data-amount-key="recurring-${index}">${money(row.amount)}</strong></li>`
       )
       .join('');
   }
@@ -234,8 +274,8 @@
 
     const payments = (scheme.items || [])
       .map(
-        (item) =>
-          `<div class="pay-item" title="${item.note || ''}"><span>${item.label.replace(/\s*\([^)]*\)\s*/g, ' ').trim()}</span><strong>${money(item.amount)}</strong></div>`
+        (item, index) =>
+          `<div class="pay-item" title="${item.note || ''}"><span>${item.label.replace(/\s*\([^)]*\)\s*/g, ' ').trim()}</span><strong data-amount="${item.amount}" data-amount-key="pay-${scheme.id}-${index}">${money(item.amount)}</strong></div>`
       )
       .join('');
 
@@ -250,7 +290,7 @@
       </div>`;
   }
 
-  function renderPriceDetail() {
+  function renderPriceDetail(animate = true, direction = 0) {
     if (!el.priceCard) return;
     const level = activeLevel();
     const tier = activeTier();
@@ -258,8 +298,6 @@
 
     const isFree = tier.uangPangkal && tier.uangPangkal.amount === 0;
     const displayName = isFree ? 'FREE 100%' : tier.name;
-    const previousTotal = state.lastTotal;
-    const shouldCount = state.priceRendered && Number.isFinite(previousTotal) && previousTotal !== tier.total;
 
     el.priceCard.setAttribute('aria-busy', 'false');
     el.priceCard.innerHTML = `
@@ -274,7 +312,7 @@
         </div>
         <div class="price-total">
           <span>Total biaya awal</span>
-          <strong id="price-value"${shouldCount ? ' data-count="' + tier.total + '"' : ''}>${money(tier.total)}</strong>
+          <div class="price-value-wrap"><strong id="price-value" data-amount="${tier.total}" data-amount-key="total">${money(tier.total)}</strong></div>
           <small>${(tier.breakdown || []).length} komponen awal</small>
         </div>
       </div>
@@ -290,32 +328,38 @@
       </div>
       ${schemeMarkup(level)}`;
 
-    if (shouldCount) {
-      countUp($('#price-value'), previousTotal, tier.total);
-    }
-    state.lastTotal = tier.total;
-    state.priceRendered = true;
+    if (animate) animatePriceChange(direction);
   }
 
-  function countUp(node, from, to) {
-    if (!node) return;
+  let priceMotionTimer = 0;
+
+  function animatePriceChange(direction = 0) {
+    if (!el.priceCard) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
-      node.textContent = money(to);
-      return;
-    }
-    const start = performance.now();
-    const duration = 620;
-    const frame = (now) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      node.textContent = money(Math.round(from + (to - from) * eased));
-      if (progress < 1) requestAnimationFrame(frame);
-    };
-    requestAnimationFrame(frame);
+    if (reduce) return;
+
+    window.clearTimeout(priceMotionTimer);
+    el.priceCard.classList.remove('is-swapping');
+    el.priceCard.style.setProperty('--swap-x', `${direction * 22}px`);
+    void el.priceCard.offsetWidth;
+    el.priceCard.classList.add('is-swapping');
+
+    const nodes = $$('[data-amount]', el.priceCard);
+    nodes.forEach((node, index) => {
+      node.style.setProperty('--amount-delay', `${Math.min(160, index * 12)}ms`);
+      node.classList.add('is-amount-in');
+    });
+
+    priceMotionTimer = window.setTimeout(() => {
+      el.priceCard.classList.remove('is-swapping');
+      nodes.forEach((node) => {
+        node.classList.remove('is-amount-in');
+        node.style.removeProperty('--amount-delay');
+      });
+    }, 980);
   }
 
-  function renderAll() {
+  function renderAll(animate = true, direction = 0) {
     if (!state.data) return;
     const level = activeLevel();
     if (!level) return;
@@ -329,20 +373,30 @@
     renderLevels();
     renderLevelTabs();
     renderTierChips();
-    renderPriceDetail();
+    renderPriceDetail(animate, direction);
   }
 
   function selectLevel(levelId) {
     if (!state.data || state.levelId === levelId) return;
     const previousTier = activeTier();
+    const previousIndex = state.data.levels.findIndex((item) => item.id === state.levelId);
     const level = state.data.levels.find((item) => item.id === levelId);
     if (!level) return;
+    const nextIndex = state.data.levels.findIndex((item) => item.id === levelId);
+    const direction = nextIndex === previousIndex ? 0 : nextIndex > previousIndex ? 1 : -1;
+
     state.levelId = levelId;
     state.tierId = level.tiers.find((tier) => tier.name === previousTier?.name)?.id || defaultTierForLevel(level)?.id;
     state.schemeId = level.installments[0]?.id || null;
-    state.lastTotal = null;
-    state.priceRendered = false;
-    renderAll();
+
+    $$('[data-level]', el.levelsGrid).forEach((card) => {
+      const active = card.dataset.level === levelId;
+      card.classList.toggle('is-active', active);
+      card.setAttribute('aria-pressed', String(active));
+    });
+    renderLevelTabs();
+    renderTierChips();
+    renderPriceDetail(true, direction);
   }
 
   function selectTier(tierId) {
@@ -368,7 +422,15 @@
     }
     const previousRevision = state.data?.meta?.revision;
     const previousLevel = state.levelId;
+    const sameRevision = Boolean(previousRevision && previousRevision === data.meta.revision);
     state.data = data;
+
+    if (sameRevision) {
+      if (data.meta.stale && !state.connectionLost) {
+        showToast('Menampilkan data terakhir. Koneksi ke data biaya sedang bermasalah.');
+      }
+      return;
+    }
 
     const keepLevel = data.levels.find((level) => level.id === previousLevel);
     const level = keepLevel || data.levels[0];
@@ -381,7 +443,7 @@
     if (previousRevision && previousRevision !== data.meta.revision && toast) {
       showToast('Harga terbaru sudah tampil.');
     }
-    renderAll();
+    renderAll(true);
 
     if (data.meta.stale) {
       showToast('Menampilkan data terakhir. Koneksi ke data biaya sedang bermasalah.');
@@ -473,24 +535,64 @@
     });
   }
 
+  let revealObserver = null;
+
+  function revealVariant(node) {
+    if (node.dataset.reveal) return;
+    if (node.classList.contains('campus-card') || node.classList.contains('pricing-shell') || node.classList.contains('hero-art')) {
+      node.dataset.reveal = 'scale';
+    } else if (node.classList.contains('manifesto-copy') || node.classList.contains('faq-list')) {
+      node.dataset.reveal = 'left';
+    } else if (node.classList.contains('contact-card') || node.classList.contains('pricing-head')) {
+      node.dataset.reveal = 'right';
+    }
+  }
+
+  function observeReveal(nodes) {
+    nodes.forEach((node) => {
+      if (!node || node.classList.contains('is-visible')) return;
+      revealVariant(node);
+      if (!revealObserver) {
+        node.classList.add('is-visible');
+        node.removeAttribute('data-reveal');
+      } else {
+        revealObserver.observe(node);
+      }
+    });
+  }
+
   function setupReveal() {
     const nodes = $$('[data-reveal]');
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      nodes.forEach((node) => node.classList.add('is-visible'));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!('IntersectionObserver' in window) || reduce) {
+      nodes.forEach((node) => {
+        node.classList.add('is-visible');
+        node.removeAttribute('data-reveal');
+      });
       return;
     }
-    const observer = new IntersectionObserver(
+    revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+          window.setTimeout(() => entry.target.removeAttribute('data-reveal'), 1050);
         });
       },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.08 }
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
     );
-    nodes.forEach((node) => observer.observe(node));
+    observeReveal(nodes);
+  }
+
+  function revealSkipped() {
+    $$('[data-reveal]').forEach((node) => {
+      const rect = node.getBoundingClientRect();
+      if (rect.bottom < 40) {
+        node.classList.add('is-visible');
+        node.removeAttribute('data-reveal');
+      }
+    });
   }
 
   function onScroll() {
@@ -498,6 +600,15 @@
     if (el.header) el.header.classList.toggle('is-scrolled', scrollY > 24);
     const height = document.documentElement.scrollHeight - window.innerHeight;
     if (el.progress) el.progress.style.transform = `scaleX(${height > 0 ? Math.min(1, scrollY / height) : 0})`;
+
+    if (el.campusImage) {
+      const rect = el.campusImage.getBoundingClientRect();
+      const shift = Math.max(-14, Math.min(14, (window.innerHeight / 2 - rect.top - rect.height / 2) * 0.035));
+      el.campusImage.style.setProperty('--img-shift', `${shift.toFixed(1)}px`);
+    }
+    if (el.heroArt) {
+      el.heroArt.style.setProperty('--hero-shift', `${Math.min(36, scrollY * 0.055).toFixed(1)}px`);
+    }
 
     const activation = scrollY + window.innerHeight * 0.34;
     let current = '';
@@ -508,6 +619,7 @@
       const href = link.getAttribute('href') || '';
       link.classList.toggle('is-active', href === `#${current}`);
     });
+    revealSkipped();
   }
 
   function bindEvents() {
@@ -568,7 +680,40 @@
     });
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      onScroll();
+      moveLevelIndicator(false);
+    }, { passive: true });
+  }
+
+
+  function setupPointerFx() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.addEventListener(
+      'pointermove',
+      (event) => {
+        const card = event.target.closest('.level-card, .campus-card, .contact-card, .pricing-shell');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--pointer-x', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--pointer-y', `${event.clientY - rect.top}px`);
+      },
+      { passive: true }
+    );
+  }
+
+  function setupFaqMotion() {
+    $$('.faq-item').forEach((item) => {
+      item.addEventListener('toggle', () => {
+        if (!item.open) return;
+        const answer = $('.faq-answer', item);
+        if (!answer) return;
+        answer.classList.remove('is-opening');
+        void answer.offsetWidth;
+        answer.classList.add('is-opening');
+        window.setTimeout(() => answer.classList.remove('is-opening'), 620);
+      });
+    });
   }
 
   function setupButtonFx() {
@@ -594,6 +739,11 @@
   function boot() {
     updateWaLinks();
     setupReveal();
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => moveLevelIndicator(false));
+    }
+    setupPointerFx();
+    setupFaqMotion();
     setupButtonFx();
     bindEvents();
     onScroll();

@@ -5272,3 +5272,426 @@ body {
     transition-duration: 0.01ms;
   }
 }
+
+/* ==========================================================================
+   v3 — motion system: sliding tabs, price transitions, card choreography
+   ========================================================================== */
+
+.level-tabs {
+  position: relative;
+  isolation: isolate;
+  scroll-behavior: smooth;
+}
+
+.level-tab-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  background: var(--cream);
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.level-tabs button {
+  position: relative;
+  z-index: 1;
+}
+
+.level-tabs button.is-active,
+.level-tabs button.is-active:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.level-tabs button.is-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(11, 47, 56, 0.06);
+  pointer-events: none;
+}
+
+.tier-chip.is-active {
+  animation: chip-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes chip-pop {
+  0% {
+    transform: scale(0.94);
+  }
+  55% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.price-value-wrap {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.price-value-wrap strong {
+  display: block;
+}
+
+.price-card.is-swapping {
+  animation: price-card-enter 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-amount].is-amount-in {
+  animation: amount-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--amount-delay, 0ms);
+}
+
+#price-value.is-amount-in {
+  animation: total-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--amount-delay, 0ms);
+}
+
+@keyframes price-card-enter {
+  0% {
+    opacity: 0.82;
+    transform: translate3d(var(--swap-x, 0px), 10px, 0) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes amount-rise {
+  0% {
+    opacity: 0.55;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes total-rise {
+  0% {
+    opacity: 0.4;
+    transform: translateY(24%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll reveals: directional entrances */
+.js [data-reveal="scale"] {
+  opacity: 0;
+  transform: translateY(20px) scale(0.94);
+  filter: blur(5px);
+}
+
+.js [data-reveal="left"] {
+  opacity: 0;
+  transform: translateX(-34px) translateY(10px);
+  filter: blur(5px);
+}
+
+.js [data-reveal="right"] {
+  opacity: 0;
+  transform: translateX(34px) translateY(10px);
+  filter: blur(5px);
+}
+
+.js [data-reveal] {
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease),
+    filter 0.9s var(--ease);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Level cards: pointer spotlight + kinetic icon */
+.level-card {
+  background:
+    radial-gradient(240px circle at var(--pointer-x, 50%) var(--pointer-y, 0%),
+      rgba(201, 163, 99, 0.13), transparent 68%),
+    var(--white);
+}
+
+.level-card:hover,
+.level-card:focus-visible {
+  background:
+    radial-gradient(260px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+      color-mix(in srgb, var(--accent) 30%, transparent), transparent 72%),
+    var(--ink);
+}
+
+.level-icon svg {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.level-card:hover .level-icon svg,
+.level-card:focus-visible .level-icon svg {
+  transform: rotate(-8deg) scale(1.12);
+}
+
+.level-card:hover .level-tagline,
+.level-card:focus-visible .level-tagline {
+  letter-spacing: 0.18em;
+}
+
+.level-tagline {
+  transition: color 0.4s ease, letter-spacing 0.45s var(--ease);
+}
+
+.level-card:hover .level-arrow svg {
+  animation: arrow-nudge 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes arrow-nudge {
+  to {
+    transform: translateX(3px);
+  }
+}
+
+/* Campus and contact choreography */
+.campus-card {
+  overflow: hidden;
+  transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease);
+}
+
+.campus-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 34px 70px -44px rgba(8, 37, 45, 0.55);
+}
+
+.campus-media > img {
+  transform: translate3d(0, var(--img-shift, 0px), 0) scale(1.035);
+}
+
+.campus-card:hover .campus-media > img {
+  transform: translate3d(0, var(--img-shift, 0px), 0) scale(1.075);
+}
+
+.contact-card {
+  overflow: hidden;
+}
+
+.contact-pattern {
+  animation: pattern-drift 24s linear infinite;
+}
+
+@keyframes pattern-drift {
+  to {
+    transform: rotate(360deg) scale(1.02);
+  }
+}
+
+.contact-card .contact-icon {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s ease, color 0.35s ease;
+}
+
+.contact-row:hover .contact-icon {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+/* Pricing shell: light sweep on reveal */
+.pricing-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-shell::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -30%;
+  width: 26%;
+  background: linear-gradient(90deg, transparent, rgba(251, 243, 230, 0.07), transparent);
+  transform: rotate(16deg) translateX(-180%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.pricing-shell.is-visible::after {
+  animation: shell-sweep 1.8s 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes shell-sweep {
+  0% {
+    opacity: 0;
+    transform: rotate(16deg) translateX(-120%);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(16deg) translateX(620%);
+  }
+}
+
+/* FAQ open motion */
+.faq-answer.is-opening {
+  animation: faq-open 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-answer.is-opening p {
+  animation: faq-copy-in 0.55s 0.04s both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes faq-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Section heading underline grows when revealed */
+.js [data-reveal].is-visible .display em::after {
+  transform: scaleX(1);
+}
+
+.display em::after {
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .price-card.is-swapping,
+  [data-amount].is-amount-in,
+  #price-value.is-amount-in,
+  .contact-pattern,
+  .level-tabs button.is-active::before,
+  .pricing-shell.is-visible::after,
+  .faq-answer.is-opening,
+  .faq-answer.is-opening p {
+    animation: none;
+  }
+
+  .level-tab-indicator {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Final choreography layer */
+.seal-ring-one {
+  animation: seal-breathe 7s ease-in-out infinite;
+}
+
+.seal-ring-two {
+  animation: seal-breathe 7s 1.4s ease-in-out infinite reverse;
+}
+
+@keyframes seal-breathe {
+  50% {
+    transform: scale(1.025);
+    opacity: 0.55;
+  }
+}
+
+.contact-card.is-visible .contact-row {
+  animation: contact-row-in 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.contact-card.is-visible .contact-row:nth-child(2) {
+  animation-delay: 0.09s;
+}
+
+.contact-card.is-visible .contact-row:nth-child(3) {
+  animation-delay: 0.18s;
+}
+
+@keyframes contact-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+.footer-top,
+.footer-maintainer,
+.footer-bottom {
+  will-change: opacity, transform;
+}
+
+.site-footer .footer-top.is-visible .footer-brand img {
+  animation: footer-mark 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes footer-mark {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotate(-4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-ring-one,
+  .seal-ring-two,
+  .contact-card.is-visible .contact-row,
+  .site-footer .footer-top.is-visible .footer-brand img {
+    animation: none;
+  }
+}
+
+/* Depth and active-state accents */
+.hero-art .seal-wrap {
+  transform: translate3d(0, var(--hero-shift, 0px), 0);
+  will-change: transform;
+}
+
+.campus-media > img {
+  transition: transform 0.35s ease-out;
+}
+
+.scheme-tabs button.is-active {
+  animation: chip-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-label::after {
+  content: "";
+  width: 34px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: currentColor;
+  opacity: 0.35;
+  transform-origin: left;
+  animation: label-line 1s 0.15s both cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes label-line {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .seal-wrap {
+    transform: none;
+  }
+
+  .section-label::after,
+  .scheme-tabs button.is-active {
+    animation: none;
+  }
+}
