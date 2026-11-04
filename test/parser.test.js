@@ -38,6 +38,7 @@ test('PG is free on uang pangkal and keeps its initial fees', () => {
   assert.equal(pg.tiers[0].total, 1710000);
   assert.equal(pg.tiers[0].badge, 'Uang pangkal FREE 100%');
   assert.equal(pg.recurring.find((item) => item.key === 'sekolah').amount, 685000);
+  assert.equal(pg.recurring.find((item) => item.key === 'seragam').period, 'sekali');
 });
 
 test('TK tiers, discounts, savings, and installments are parsed', () => {

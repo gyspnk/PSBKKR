@@ -63,7 +63,7 @@ const INITIAL_ROWS = [
 const RECURRING_ROWS = [
   { key: 'sekolah', label: 'Uang Sekolah', match: /^uang sekolah\b/, period: 'bulan' },
   { key: 'ekskul', label: 'Uang Ekskul', match: /^uang ekskul\b/, period: 'tahun' },
-  { key: 'seragam', label: 'Uang Seragam', match: /^uang seragam\b/, period: 'tahun' },
+  { key: 'seragam', label: 'Uang Seragam', match: /^uang seragam\b/, period: 'sekali' },
   { key: 'buku', label: 'Uang Buku Paket', match: /^uang buku\b/, period: 'tahun' },
 ];
 
@@ -344,7 +344,7 @@ function parseSheet(sheetName, rowsInput) {
     if (amount === null) continue;
     const label = clean(rows[index][0]);
     const rawPeriod = clean(rowValue(rows[index], 2)) || clean(rowValue(rows[index], 3));
-    const period = /bulan/i.test(rawPeriod) ? 'bulan' : /tahun/i.test(rawPeriod) ? 'tahun' : definition.period;
+    const period = definition.key === 'seragam' ? 'sekali' : /bulan/i.test(rawPeriod) ? 'bulan' : /tahun/i.test(rawPeriod) ? 'tahun' : definition.period;
     const estimated = /estimasi/i.test(label);
     recurring.push({
       key: definition.key,

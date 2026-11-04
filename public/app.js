@@ -211,7 +211,7 @@
     }
     return level.recurring
       .map(
-        (row) => `<li><span>${row.label}<small>per\u00A0${row.period}</small></span><strong>${money(row.amount)}</strong></li>`
+        (row) => `<li><span>${row.label}<small>${row.period === 'sekali' ? 'sekali\u00A0bayar' : `per\u00A0${row.period}`}</small></span><strong>${money(row.amount)}</strong></li>`
       )
       .join('');
   }
@@ -246,7 +246,7 @@
           ${buttons}
         </div>
         <div class="pay-grid">${payments}</div>
-        <p class="installment-note">Simulasi untuk paket pertama. Nominal akhir dikonfirmasi tim admissions.</p>
+        <p class="installment-note"><a href="https://wa.me/6289639222480?text=Halo%20admissions%20Kanaan%20Kubu%20Raya%2C%20saya%20ingin%20bertanya%20tentang%20cicilan%20custom%20PSB%202027%2F2028." target="_blank" rel="noopener">Cicilan custom via WhatsApp &rarr;</a></p>
       </div>`;
   }
 
@@ -284,7 +284,7 @@
           <ul class="breakdown-list">${breakdownMarkup(tier)}</ul>
         </div>
         <div class="recurring-card">
-          <div class="price-section-head"><h4>Biaya berulang</h4><span>Per bulan / tahun</span></div>
+          <div class="price-section-head"><h4>Biaya lainnya</h4><span>Sesuai periode</span></div>
           <ul class="recurring-list">${recurringMarkup(level)}</ul>
         </div>
       </div>

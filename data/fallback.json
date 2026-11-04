@@ -4,7 +4,7 @@
     "year": "2027/2028",
     "sourceUrl": "https://docs.google.com/spreadsheets/d/1s7ZDikVp7EdQbaVtmUH-UaM1LWG5mgTc9gkTiLBLpg0/edit?usp=sharing",
     "sheetId": "1s7ZDikVp7EdQbaVtmUH-UaM1LWG5mgTc9gkTiLBLpg0",
-    "revision": "4d71ccf8",
+    "revision": "bef14379",
     "levelCount": 5,
     "startingTotal": 1710000,
     "startingLevel": "Playgroup",
@@ -12,7 +12,7 @@
     "freeLevel": "Playgroup",
     "freeTier": "FREE 100%",
     "warnings": [],
-    "fetchedAt": "2026-11-04T04:47:28.535Z",
+    "fetchedAt": "2026-11-04T05:14:26.512Z",
     "stale": false
   },
   "levels": [
@@ -78,7 +78,7 @@
           "key": "seragam",
           "label": "Uang Seragam (estimasi)",
           "amount": 870000,
-          "period": "tahun",
+          "period": "sekali",
           "estimated": true
         }
       ],
@@ -227,7 +227,7 @@
           "key": "seragam",
           "label": "Uang Seragam (estimasi)",
           "amount": 870000,
-          "period": "tahun",
+          "period": "sekali",
           "estimated": true
         }
       ],
@@ -408,7 +408,7 @@
           "key": "seragam",
           "label": "Uang Seragam (estimasi)",
           "amount": 870000,
-          "period": "tahun",
+          "period": "sekali",
           "estimated": true
         }
       ],
@@ -729,7 +729,7 @@
           "key": "seragam",
           "label": "Uang Seragam (estimasi)",
           "amount": 1050000,
-          "period": "tahun",
+          "period": "sekali",
           "estimated": true
         },
         {
@@ -1057,7 +1057,7 @@
           "key": "seragam",
           "label": "Uang Seragam (estimasi)",
           "amount": 1050000,
-          "period": "tahun",
+          "period": "sekali",
           "estimated": true
         }
       ],
