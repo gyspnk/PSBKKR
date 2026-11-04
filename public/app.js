@@ -9,11 +9,11 @@
   // Jadwal gelombang tidak tersedia di spreadsheet. Rentang ini adalah
   // konfigurasi tanggal yang dipakai untuk memilih gelombang aktif.
   const WAVE_WINDOWS = [
-    { match: /early\s*bird/i, start: '2026-08-01', end: '2026-10-31' },
-    { match: /khusus/i, start: '2026-11-01', end: '2026-11-30' },
-    { match: /year\s*end/i, start: '2026-12-01', end: '2026-12-31' },
-    { match: /gel(?:\.)?\s*1/i, start: '2027-01-01', end: '2027-02-28' },
-    { match: /normal/i, start: '2027-03-01', end: '2027-07-31' },
+    { match: /early\s*bird/i, start: '2026-08-01', end: '2026-10-31', label: 'Early Bird', period: 'Agu–Okt 2026' },
+    { match: /khusus/i, start: '2026-11-01', end: '2026-11-30', label: 'Khusus', period: 'Nov 2026' },
+    { match: /year\s*end/i, start: '2026-12-01', end: '2026-12-31', label: 'Year End', period: 'Des 2026' },
+    { match: /gel(?:\.)?\s*1/i, start: '2027-01-01', end: '2027-02-28', label: 'Gel 1', period: 'Jan–Feb 2027' },
+    { match: /normal/i, start: '2027-03-01', end: '2027-07-31', label: 'Normal', period: 'Mar–Jul 2027' },
   ];
 
   const state = {
@@ -86,6 +86,22 @@
 
   function waveForToday(today = localDateKey()) {
     return WAVE_WINDOWS.find((wave) => today >= wave.start && today <= wave.end) || null;
+  }
+
+  function waveForTier(tier) {
+    if (!tier) return null;
+    return WAVE_WINDOWS.find((wave) => wave.match.test(tier.name)) || null;
+  }
+
+  function periodForTier(tier) {
+    return waveForTier(tier)?.period || '';
+  }
+
+  function waveLegend(level) {
+    return WAVE_WINDOWS
+      .filter((wave) => level.tiers.some((tier) => wave.match.test(tier.name)))
+      .map((wave) => `${wave.label} ${wave.period}`)
+      .join(' · ');
   }
 
   function defaultTierForLevel(level) {
@@ -218,7 +234,9 @@
     el.tierChips.innerHTML = level.tiers
       .map((tier) => {
         const active = tier.id === state.tierId;
-        return `<button type="button" role="tab" aria-selected="${active}" class="tier-chip${active ? ' is-active' : ''}" data-tier="${tier.id}">${tier.name}</button>`;
+        const period = periodForTier(tier);
+        const label = period ? `${tier.name} (${period})` : tier.name;
+        return `<button type="button" role="tab" aria-selected="${active}" class="tier-chip${active ? ' is-active' : ''}" data-tier="${tier.id}"${period ? ` title="Periode ${period}"` : ''} aria-label="${label.replace(/"/g, '&quot;')}">${tier.name}</button>`;
       })
       .join('');
 
@@ -227,7 +245,10 @@
     if (el.tierChips) el.tierChips.hidden = single;
     if (el.tierSelect) {
       el.tierSelect.innerHTML = level.tiers
-        .map((tier) => `<option value="${tier.id}">${tier.name}</option>`)
+        .map((tier) => {
+          const period = periodForTier(tier);
+          return `<option value="${tier.id}">${tier.name}${period ? ` · ${period}` : ''}</option>`;
+        })
         .join('');
       el.tierSelect.value = state.tierId;
       el.tierSelect.hidden = single;
@@ -235,14 +256,33 @@
     if (el.tierHint) {
       if (single) {
         el.tierHint.textContent = `Uang pangkal ${level.name} gratis untuk PSB ${state.data.meta.year}.`;
-      } else if (!defaultTier) {
-        el.tierHint.textContent = 'Pilih gelombang untuk melihat rincian biaya.';
-      } else if (defaultTier.id === state.tierId) {
-        el.tierHint.textContent = `Aktif: ${defaultTier.name} · semua gelombang bisa dipilih.`;
       } else {
-        el.tierHint.textContent = `Melihat ${activeTier()?.name || 'gelombang lain'} · aktif: ${defaultTier.name}.`;
+        const selected = activeTier();
+        const selectedPeriod = periodForTier(selected);
+        const defaultPeriod = periodForTier(defaultTier);
+        const legend = document.createElement('span');
+        legend.className = 'wave-legend';
+        legend.textContent = waveLegend(level);
+        const active = document.createElement('span');
+        active.className = 'wave-active';
+        if (!defaultTier) {
+          active.textContent = 'Pilih gelombang untuk melihat rincian biaya.';
+        } else if (defaultTier.id === state.tierId) {
+          active.textContent = `Aktif: ${defaultTier.name}${defaultPeriod ? ` · ${defaultPeriod}` : ''}.`;
+        } else {
+          active.textContent = `Melihat ${selected?.name || 'gelombang lain'}${selectedPeriod ? ` · ${selectedPeriod}` : ''} · aktif: ${defaultTier.name}${defaultPeriod ? ` (${defaultPeriod})` : ''}.`;
+        }
+        el.tierHint.replaceChildren(legend, active);
       }
     }
+  }
+
+  function updatePriceWa(level, tier, displayName) {
+    const link = $('#price-wa', el.priceCard);
+    if (!link) return;
+    const period = periodForTier(tier);
+    const message = `Halo Admissions Sekolah Kristen Kanaan Kubu Raya, saya ingin bertanya tentang PSB ${state.data.meta.year} untuk ${level.name} - ${displayName}${period ? ` (${period})` : ''}. Total biaya awal ${money(tier.total)}. Mohon informasi pendaftaran dan rincian biaya.`;
+    link.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
   }
 
   function percentText(item, scheme) {
@@ -272,7 +312,10 @@
         <div class="price-total">
           <span>Total biaya awal</span>
           <div class="price-value-wrap"><strong id="price-value" data-amount data-amount-key="total"></strong></div>
-          <small data-price="components"></small>
+          <div class="price-total-meta">
+            <small data-price="components"></small>
+            <a class="price-wa" id="price-wa" href="https://wa.me/6289639222480" target="_blank" rel="noopener">Tanya via WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
       <div class="price-body">
@@ -490,6 +533,7 @@
     if (title) title.textContent = displayName;
     if (badges) badges.innerHTML = `${badgeMarkup(tier)}${savingsMarkup(tier)}`;
     if (components) components.textContent = `${(tier.breakdown || []).length} komponen awal`;
+    updatePriceWa(level, tier, displayName);
 
     el.priceCard.setAttribute('aria-busy', 'false');
     setAmount($('#price-value', el.priceCard), tier.total, { animate });
@@ -522,8 +566,22 @@
     renderPriceDetail(animate);
   }
 
+  function scrollPriceIntoView() {
+    if (!el.priceCard) return;
+    window.requestAnimationFrame(() => {
+      const rect = el.priceCard.getBoundingClientRect();
+      const headerHeight = el.header?.offsetHeight || 64;
+      if (rect.top >= headerHeight && rect.bottom <= window.innerHeight) return;
+      el.priceCard.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
+    });
+  }
+
   function selectLevel(levelId) {
-    if (!state.data || state.levelId === levelId) return;
+    if (!state.data) return;
+    if (state.levelId === levelId) {
+      scrollPriceIntoView();
+      return;
+    }
     const previousTier = activeTier();
     const level = state.data.levels.find((item) => item.id === levelId);
     if (!level) return;
@@ -540,6 +598,7 @@
     renderLevelTabs();
     renderTierChips();
     renderPriceDetail(true);
+    scrollPriceIntoView();
   }
 
   function selectTier(tierId) {
@@ -550,6 +609,7 @@
     state.schemeId = level.installments[0]?.id || null;
     renderTierChips();
     renderPriceDetail();
+    scrollPriceIntoView();
   }
 
   function selectScheme(schemeId) {
@@ -793,7 +853,9 @@
     if (el.levelTabs) {
       el.levelTabs.addEventListener('click', (event) => {
         const tab = event.target.closest('[data-level-tab]');
-        if (tab) selectLevel(tab.dataset.levelTab);
+        if (!tab) return;
+        selectLevel(tab.dataset.levelTab);
+        window.setTimeout(scrollPriceIntoView, 80);
       });
     }
 
