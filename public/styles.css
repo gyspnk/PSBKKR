@@ -5043,3 +5043,80 @@ body {
     padding: 5px 4px;
   }
 }
+
+/* Short laptop/tablet viewports: keep the price screen in one view */
+@media (max-height: 850px) and (min-width: 681px) {
+  .pricing {
+    padding: 14px 0 16px;
+  }
+
+  .pricing .section-label,
+  .pricing-intro,
+  .pricing-foot {
+    display: none;
+  }
+
+  .pricing-head {
+    margin-bottom: 10px;
+  }
+
+  .pricing-title {
+    font-size: clamp(1.9rem, 3vw, 2.7rem);
+  }
+}
+
+@media (max-height: 740px) and (min-width: 681px) {
+  .pricing {
+    padding: 8px 0;
+  }
+
+  .pricing-title {
+    font-size: 1.8rem;
+  }
+
+  .price-card {
+    padding: 14px;
+  }
+
+  .price-head {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+
+  .price-body {
+    gap: 8px;
+  }
+
+  .breakdown-list li,
+  .recurring-list li {
+    padding: 3px 0;
+  }
+}
+
+/* Small laptops/tablets: a select keeps every wave reachable without clipping */
+@media (min-width: 681px) and (max-width: 1100px) {
+  .tier-chips {
+    display: none;
+  }
+
+  .tier-select {
+    display: block;
+  }
+}
+
+/* Short phones: remove the section heading so the price card still fits */
+@media (max-height: 720px) and (max-width: 680px) {
+  .pricing {
+    padding: 8px 0;
+  }
+
+  .pricing-head,
+  .pricing .section-label,
+  .tier-hint {
+    display: none;
+  }
+
+  .pricing-shell {
+    padding: 10px;
+  }
+}
