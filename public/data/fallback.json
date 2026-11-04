@@ -1,0 +1,1158 @@
+{
+  "meta": {
+    "school": "Sekolah Kristen Kanaan Kubu Raya",
+    "year": "2027/2028",
+    "sourceUrl": "https://docs.google.com/spreadsheets/d/1s7ZDikVp7EdQbaVtmUH-UaM1LWG5mgTc9gkTiLBLpg0/edit?usp=sharing",
+    "sheetId": "1s7ZDikVp7EdQbaVtmUH-UaM1LWG5mgTc9gkTiLBLpg0",
+    "revision": "4d71ccf8",
+    "levelCount": 5,
+    "startingTotal": 1710000,
+    "startingLevel": "Playgroup",
+    "startingTier": "FREE 100%",
+    "freeLevel": "Playgroup",
+    "freeTier": "FREE 100%",
+    "warnings": [],
+    "fetchedAt": "2026-11-04T04:47:28.535Z",
+    "stale": false
+  },
+  "levels": [
+    {
+      "id": "pg",
+      "sheetName": "PG",
+      "name": "Playgroup",
+      "fullName": "Playgroup",
+      "tagline": "Langkah pertama",
+      "description": "Ruang aman untuk rasa ingin tahu pertama, bermain, dan bertumbuh bersama.",
+      "icon": "sprout",
+      "accent": "lime",
+      "year": "2027/2028",
+      "title": "PG Kristen Kanaan Kuburaya",
+      "tiers": [
+        {
+          "id": "free-100-1",
+          "name": "FREE 100%",
+          "badge": "Uang pangkal FREE 100%",
+          "discount": "100%",
+          "total": 1710000,
+          "calculatedTotal": 1710000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 0,
+            "note": "FREE 100%"
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 0,
+              "note": "FREE 100%"
+            },
+            {
+              "key": "perlengkapan",
+              "label": "Perlengkapan",
+              "amount": 700000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 900000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ]
+        }
+      ],
+      "recurring": [
+        {
+          "key": "sekolah",
+          "label": "Uang Sekolah",
+          "amount": 685000,
+          "period": "bulan",
+          "estimated": false
+        },
+        {
+          "key": "seragam",
+          "label": "Uang Seragam (estimasi)",
+          "amount": 870000,
+          "period": "tahun",
+          "estimated": true
+        }
+      ],
+      "installments": [],
+      "startingTotal": 1710000,
+      "startingTier": "FREE 100%",
+      "startingUangPangkal": 0,
+      "startingUangPangkalTier": "FREE 100%"
+    },
+    {
+      "id": "tk-a",
+      "sheetName": "TK A",
+      "name": "TK A",
+      "fullName": "Taman Kanak-kanak A",
+      "tagline": "Mulai berpetualang",
+      "description": "Belajar melalui bermain, bercerita, dan bersosialisasi dengan gembira.",
+      "icon": "blocks",
+      "accent": "gold",
+      "year": "2027/2028",
+      "title": "TK A Kristen Kanaan Kuburaya",
+      "tiers": [
+        {
+          "id": "early-bird-1",
+          "name": "Early Bird",
+          "badge": "Diskon UP 60%",
+          "discount": "60%",
+          "total": 4510000,
+          "calculatedTotal": 4510000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 2800000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 2800000
+            },
+            {
+              "key": "perlengkapan",
+              "label": "Perlengkapan",
+              "amount": 700000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 900000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 4200000
+        },
+        {
+          "id": "khusus-2",
+          "name": "Khusus",
+          "badge": "Diskon UP 50%",
+          "discount": "50%",
+          "total": 5210000,
+          "calculatedTotal": 5210000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 3500000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 3500000
+            },
+            {
+              "key": "perlengkapan",
+              "label": "Perlengkapan",
+              "amount": 700000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 900000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 3500000
+        },
+        {
+          "id": "normal-3",
+          "name": "Normal",
+          "badge": null,
+          "discount": null,
+          "total": 8710000,
+          "calculatedTotal": 8710000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 7000000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 7000000
+            },
+            {
+              "key": "perlengkapan",
+              "label": "Perlengkapan",
+              "amount": 700000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 900000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ]
+        }
+      ],
+      "recurring": [
+        {
+          "key": "sekolah",
+          "label": "Uang Sekolah",
+          "amount": 685000,
+          "period": "bulan",
+          "estimated": false
+        },
+        {
+          "key": "ekskul",
+          "label": "Uang Ekskul",
+          "amount": 700000,
+          "period": "tahun",
+          "estimated": false
+        },
+        {
+          "key": "seragam",
+          "label": "Uang Seragam (estimasi)",
+          "amount": 870000,
+          "period": "tahun",
+          "estimated": true
+        }
+      ],
+      "installments": [
+        {
+          "id": "dp-30",
+          "name": "DP 30%",
+          "total": 4510000,
+          "items": [
+            {
+              "label": "DP (30%)",
+              "amount": 1353000,
+              "note": "Dibayarkan Max 31 Oktober 2026",
+              "percent": 30
+            },
+            {
+              "label": "Cicilan 1 (20%)",
+              "amount": 902000,
+              "note": "Dibayarkan 1 bulan setelah Pembayaran Uang Muka",
+              "percent": 20
+            },
+            {
+              "label": "Cicilan 2 (25%)",
+              "amount": 1127500,
+              "note": "Dibayarkan 2 bulan setelah Pembayaran Uang Muka",
+              "percent": 25
+            },
+            {
+              "label": "Cicilan 3 (25%)",
+              "amount": 1127500,
+              "note": "Dibayarkan 3 bulan setelah Pembayaran Uang Muka",
+              "percent": 25
+            }
+          ]
+        }
+      ],
+      "startingTotal": 4510000,
+      "startingTier": "Early Bird",
+      "startingUangPangkal": 2800000,
+      "startingUangPangkalTier": "Early Bird"
+    },
+    {
+      "id": "tk-b",
+      "sheetName": "TK B",
+      "name": "TK B",
+      "fullName": "Taman Kanak-kanak B",
+      "tagline": "Siap melangkah",
+      "description": "Menyiapkan kepercayaan diri dan kebiasaan baik sebelum masuk sekolah dasar.",
+      "icon": "sun",
+      "accent": "coral",
+      "year": "2027/2028",
+      "title": "TK B Kristen Kanaan Kuburaya",
+      "tiers": [
+        {
+          "id": "early-bird-1",
+          "name": "Early Bird",
+          "badge": "Diskon UP 60%",
+          "discount": "60%",
+          "total": 4610000,
+          "calculatedTotal": 4610000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 2800000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 2800000
+            },
+            {
+              "key": "perlengkapan",
+              "label": "Perlengkapan",
+              "amount": 700000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 1000000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 4200000
+        },
+        {
+          "id": "khusus-2",
+          "name": "Khusus",
+          "badge": "Diskon UP 50%",
+          "discount": "50%",
+          "total": 5310000,
+          "calculatedTotal": 5310000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 3500000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 3500000
+            },
+            {
+              "key": "perlengkapan",
+              "label": "Perlengkapan",
+              "amount": 700000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 1000000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 3500000
+        },
+        {
+          "id": "normal-3",
+          "name": "Normal",
+          "badge": null,
+          "discount": null,
+          "total": 8810000,
+          "calculatedTotal": 8810000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 7000000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 7000000
+            },
+            {
+              "key": "perlengkapan",
+              "label": "Perlengkapan",
+              "amount": 700000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 1000000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ]
+        }
+      ],
+      "recurring": [
+        {
+          "key": "sekolah",
+          "label": "Uang Sekolah",
+          "amount": 685000,
+          "period": "bulan",
+          "estimated": false
+        },
+        {
+          "key": "ekskul",
+          "label": "Uang Ekskul",
+          "amount": 700000,
+          "period": "tahun",
+          "estimated": false
+        },
+        {
+          "key": "seragam",
+          "label": "Uang Seragam (estimasi)",
+          "amount": 870000,
+          "period": "tahun",
+          "estimated": true
+        }
+      ],
+      "installments": [
+        {
+          "id": "dp-30",
+          "name": "DP 30%",
+          "total": 4610000,
+          "items": [
+            {
+              "label": "DP (30%)",
+              "amount": 1383000,
+              "note": "Dibayarkan Max 31 Oktober 2026",
+              "percent": 30
+            },
+            {
+              "label": "Cicilan 1 (20%)",
+              "amount": 922000,
+              "note": "Dibayarkan 1 bulan setelah Pembayaran Uang Muka",
+              "percent": 20
+            },
+            {
+              "label": "Cicilan 2 (25%)",
+              "amount": 1152500,
+              "note": "Dibayarkan 2 bulan setelah Pembayaran Uang Muka",
+              "percent": 25
+            },
+            {
+              "label": "Cicilan 3 (25%)",
+              "amount": 1152500,
+              "note": "Dibayarkan 3 bulan setelah Pembayaran Uang Muka",
+              "percent": 25
+            }
+          ]
+        }
+      ],
+      "startingTotal": 4610000,
+      "startingTier": "Early Bird",
+      "startingUangPangkal": 2800000,
+      "startingUangPangkalTier": "Early Bird"
+    },
+    {
+      "id": "sd",
+      "sheetName": "SD",
+      "name": "SD",
+      "fullName": "Sekolah Dasar",
+      "tagline": "Fondasi yang kuat",
+      "description": "Akademik, karakter, dan iman bertumbuh seimbang dalam lingkungan yang suportif.",
+      "icon": "book",
+      "accent": "teal",
+      "year": "2027/2028",
+      "title": "SD Kristen Kanaan Kuburaya",
+      "tiers": [
+        {
+          "id": "gel-early-bird-internal-1",
+          "name": "Gel Early Bird Internal",
+          "badge": "Diskon UP 50%",
+          "discount": "50%",
+          "total": 5030000,
+          "calculatedTotal": 5030000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 4250000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 4250000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 670000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 4250000
+        },
+        {
+          "id": "gel-khusus-internal-2",
+          "name": "Gel Khusus Internal",
+          "badge": "Diskon UP 30%",
+          "discount": "30%",
+          "total": 6730000,
+          "calculatedTotal": 6730000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 5950000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 5950000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 670000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 2550000
+        },
+        {
+          "id": "gel-khusus-eksternal-3",
+          "name": "Gel Khusus Eksternal",
+          "badge": "Diskon UP 25%",
+          "discount": "25%",
+          "total": 7160000,
+          "calculatedTotal": 7160000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 6380000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 6380000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 670000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 2120000
+        },
+        {
+          "id": "year-end-internal-4",
+          "name": "Year End Internal",
+          "badge": "Diskon UP 30% + 5%",
+          "discount": "30% + 5%",
+          "total": 6440000,
+          "calculatedTotal": 6440000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 5660000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 5660000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 670000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 2840000
+        },
+        {
+          "id": "year-end-eksternal-5",
+          "name": "Year End Eksternal",
+          "badge": "Diskon UP 25% + 5%",
+          "discount": "25% + 5%",
+          "total": 6840000,
+          "calculatedTotal": 6840000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 6060000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 6060000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 670000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 2440000
+        },
+        {
+          "id": "gel-1-internal-6",
+          "name": "Gel 1 Internal",
+          "badge": "Diskon UP 20%",
+          "discount": "20%",
+          "total": 7580000,
+          "calculatedTotal": 7580000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 6800000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 6800000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 670000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 1700000
+        },
+        {
+          "id": "gel-1-eksternal-7",
+          "name": "Gel 1 Eksternal",
+          "badge": "Diskon UP 15%",
+          "discount": "15%",
+          "total": 8010000,
+          "calculatedTotal": 8010000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 7230000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 7230000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 670000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 1270000
+        },
+        {
+          "id": "normal-8",
+          "name": "Normal",
+          "badge": null,
+          "discount": null,
+          "total": 9280000,
+          "calculatedTotal": 9280000,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 8500000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 8500000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 670000
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ]
+        }
+      ],
+      "recurring": [
+        {
+          "key": "sekolah",
+          "label": "Uang Sekolah",
+          "amount": 600000,
+          "period": "bulan",
+          "estimated": false
+        },
+        {
+          "key": "ekskul",
+          "label": "Uang Ekskul",
+          "amount": 700000,
+          "period": "tahun",
+          "estimated": false
+        },
+        {
+          "key": "seragam",
+          "label": "Uang Seragam (estimasi)",
+          "amount": 1050000,
+          "period": "tahun",
+          "estimated": true
+        },
+        {
+          "key": "buku",
+          "label": "Uang Buku Paket (estimasi)",
+          "amount": 1230500,
+          "period": "tahun",
+          "estimated": true
+        }
+      ],
+      "installments": [
+        {
+          "id": "dp-30",
+          "name": "DP 30%",
+          "total": 5030000,
+          "items": [
+            {
+              "label": "DP (30%)",
+              "amount": 1509000,
+              "note": "Dibayarkan Max 31 Oktober 2026",
+              "percent": 30
+            },
+            {
+              "label": "Cicilan 1 (20%)",
+              "amount": 1006000,
+              "note": "Dibayarkan 1 bulan setelah Pembayaran Uang Muka",
+              "percent": 20
+            },
+            {
+              "label": "Cicilan 2 (25%)",
+              "amount": 1257500,
+              "note": "Dibayarkan 2 bulan setelah Pembayaran Uang Muka",
+              "percent": 25
+            },
+            {
+              "label": "Cicilan 3 (25%)",
+              "amount": 1257500,
+              "note": "Dibayarkan 3 bulan setelah Pembayaran Uang Muka",
+              "percent": 25
+            }
+          ]
+        }
+      ],
+      "startingTotal": 5030000,
+      "startingTier": "Gel Early Bird Internal",
+      "startingUangPangkal": 4250000,
+      "startingUangPangkalTier": "Gel Early Bird Internal"
+    },
+    {
+      "id": "smp",
+      "sheetName": "SMP",
+      "name": "SMP",
+      "fullName": "Sekolah Menengah Pertama",
+      "tagline": "Berpikir, berkarya",
+      "description": "Berpikir kritis, berkarakter, dan siap melangkah ke jenjang berikutnya.",
+      "icon": "compass",
+      "accent": "navy",
+      "year": "2027/2028",
+      "title": "SMP Kristen Kanaan Kuburaya",
+      "tiers": [
+        {
+          "id": "gel-early-bird-internal-1",
+          "name": "Gel Early Bird Internal",
+          "badge": "Diskon UP 50%",
+          "discount": "50%",
+          "total": 5292500,
+          "calculatedTotal": 5292500,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 4250000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 4250000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 932500
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 4250000
+        },
+        {
+          "id": "gel-khusus-internal-2",
+          "name": "Gel Khusus Internal",
+          "badge": "Diskon UP 30%",
+          "discount": "30%",
+          "total": 6992500,
+          "calculatedTotal": 6992500,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 5950000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 5950000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 932500
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 2550000
+        },
+        {
+          "id": "gel-khusus-eksternal-3",
+          "name": "Gel Khusus Eksternal",
+          "badge": "Diskon UP 25%",
+          "discount": "25%",
+          "total": 7422500,
+          "calculatedTotal": 7422500,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 6380000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 6380000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 932500
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 2120000
+        },
+        {
+          "id": "year-end-internal-4",
+          "name": "Year End Internal",
+          "badge": "Diskon UP 30% + 5%",
+          "discount": "30% + 5%",
+          "total": 6702500,
+          "calculatedTotal": 6702500,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 5660000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 5660000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 932500
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 2840000
+        },
+        {
+          "id": "year-end-eksternal-5",
+          "name": "Year End Eksternal",
+          "badge": "Diskon UP 25% + 5%",
+          "discount": "25% + 5%",
+          "total": 7102500,
+          "calculatedTotal": 7102500,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 6060000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 6060000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 932500
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 2440000
+        },
+        {
+          "id": "gel-1-internal-6",
+          "name": "Gel. 1 Internal",
+          "badge": "Diskon UP 20%",
+          "discount": "20%",
+          "total": 7842500,
+          "calculatedTotal": 7842500,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 6800000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 6800000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 932500
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 1700000
+        },
+        {
+          "id": "gel-1-eksternal-7",
+          "name": "Gel. 1 Eksternal",
+          "badge": "Diskon UP 15%",
+          "discount": "15%",
+          "total": 8272500,
+          "calculatedTotal": 8272500,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 7230000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 7230000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 932500
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ],
+          "savings": 1270000
+        },
+        {
+          "id": "normal-8",
+          "name": "Normal",
+          "badge": null,
+          "discount": null,
+          "total": 9542500,
+          "calculatedTotal": 9542500,
+          "uangPangkal": {
+            "key": "uangPangkal",
+            "label": "Uang Pangkal",
+            "amount": 8500000
+          },
+          "breakdown": [
+            {
+              "key": "uangPangkal",
+              "label": "Uang Pangkal",
+              "amount": 8500000
+            },
+            {
+              "key": "kegiatan",
+              "label": "Kegiatan",
+              "amount": 932500
+            },
+            {
+              "key": "form",
+              "label": "Form + Meterai",
+              "amount": 110000
+            }
+          ]
+        }
+      ],
+      "recurring": [
+        {
+          "key": "sekolah",
+          "label": "Uang Sekolah",
+          "amount": 610000,
+          "period": "bulan",
+          "estimated": false
+        },
+        {
+          "key": "ekskul",
+          "label": "Uang Ekskul",
+          "amount": 700000,
+          "period": "tahun",
+          "estimated": false
+        },
+        {
+          "key": "seragam",
+          "label": "Uang Seragam (estimasi)",
+          "amount": 1050000,
+          "period": "tahun",
+          "estimated": true
+        }
+      ],
+      "installments": [
+        {
+          "id": "dp-30",
+          "name": "DP 30%",
+          "total": 5292500,
+          "items": [
+            {
+              "label": "DP (30%)",
+              "amount": 1587750,
+              "note": "Dibayarkan Max 31 Oktober 2026",
+              "percent": 30
+            },
+            {
+              "label": "Cicilan 1 (20%)",
+              "amount": 1058500,
+              "note": "Dibayarkan 1 bulan setelah Pembayaran Uang Muka",
+              "percent": 20
+            },
+            {
+              "label": "Cicilan 2 (25%)",
+              "amount": 1323125,
+              "note": "Dibayarkan 2 bulan setelah Pembayaran Uang Muka",
+              "percent": 25
+            },
+            {
+              "label": "Cicilan 3 (25%)",
+              "amount": 1323125,
+              "note": "Dibayarkan 3 bulan setelah Pembayaran Uang Muka",
+              "percent": 25
+            }
+          ]
+        },
+        {
+          "id": "dp-20",
+          "name": "DP 20%",
+          "total": 5292500,
+          "items": [
+            {
+              "label": "DP (20%)",
+              "amount": 1058500,
+              "note": "Dibayarkan Max 31 Oktober 2026",
+              "percent": 20
+            },
+            {
+              "label": "Cicilan 1 (15%)",
+              "amount": 793875,
+              "note": "Dibayarkan 1 bulan setelah Pembayaran Uang Muka",
+              "percent": 15
+            },
+            {
+              "label": "Cicilan 2 (15%)",
+              "amount": 793875,
+              "note": "Dibayarkan 2 bulan setelah Pembayaran Uang Muka",
+              "percent": 15
+            },
+            {
+              "label": "Cicilan 3 (10%)",
+              "amount": 529250,
+              "note": "Dibayarkan 3 bulan setelah Pembayaran Uang Muka",
+              "percent": 10
+            },
+            {
+              "label": "Cicilan 4 (10%)",
+              "amount": 529250,
+              "note": "Dibayarkan 4 bulan setelah Pembayaran Uang Muka",
+              "percent": 10
+            },
+            {
+              "label": "Cicilan 5 (10%)",
+              "amount": 529250,
+              "note": "Dibayarkan 5 bulan setelah Pembayaran Uang Muka",
+              "percent": 10
+            },
+            {
+              "label": "Cicilan 6 (10%)",
+              "amount": 529250,
+              "note": "Dibayarkan 6 bulan setelah Pembayaran Uang Muka",
+              "percent": 10
+            },
+            {
+              "label": "Cicilan 7 (10%)",
+              "amount": 529250,
+              "note": "Dibayarkan 7 bulan setelah Pembayaran Uang Muka",
+              "percent": 10
+            }
+          ]
+        }
+      ],
+      "startingTotal": 5292500,
+      "startingTier": "Gel Early Bird Internal",
+      "startingUangPangkal": 4250000,
+      "startingUangPangkalTier": "Gel Early Bird Internal"
+    }
+  ]
+}

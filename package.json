@@ -1,0 +1,25 @@
+{
+  "name": "psb-kanaan-kubu-raya",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website biaya dan informasi Penerimaan Siswa Baru Sekolah Kristen Kanaan Kubu Raya, tersinkron dengan Google Sheets.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "snapshot": "node scripts/snapshot.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "psb",
+    "kanaan",
+    "kubu-raya",
+    "google-sheets"
+  ],
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "homepage": "https://gyspnk.github.io/PSBKKR/"
+}
