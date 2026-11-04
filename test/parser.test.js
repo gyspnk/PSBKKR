@@ -62,15 +62,16 @@ test('SD expands merged wave headers into eight distinct packages', () => {
   assert.equal(sd.recurring.find((item) => item.key === 'buku').amount, 1230500);
 });
 
-test('SMP exposes both installment schemes with correct totals', () => {
+test('SMP exposes only the current DP 30% scheme with percentages', () => {
   const smp = pricing().levels.find((level) => level.sheetName === 'SMP');
-  assert.equal(smp.installments.length, 2);
+  assert.equal(smp.installments.length, 1);
+  assert.equal(smp.installments[0].name, 'DP 30%');
+  assert.equal(smp.installments[0].total, 5292500);
+  assert.equal(smp.installments[0].items.length, 4);
   assert.deepEqual(
-    smp.installments.map((scheme) => scheme.name),
-    ['DP 30%', 'DP 20%'],
+    smp.installments[0].items.map((item) => item.percent),
+    [30, 20, 25, 25],
   );
-  assert.equal(smp.installments[1].total, 5292500);
-  assert.equal(smp.installments[1].items.length, 8);
 });
 
 test('a changed cell changes the generated total (live-data contract)', () => {

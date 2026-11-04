@@ -8,8 +8,12 @@ const { getLivePricing } = require('../lib/sheet');
   const pricing = await getLivePricing();
   const output = path.join(__dirname, '..', 'data', 'fallback.json');
   fs.mkdirSync(path.dirname(output), { recursive: true });
-  fs.writeFileSync(output, `${JSON.stringify(pricing, null, 2)}\n`);
-  console.log(`Snapshot ${pricing.meta.levelCount} jenjang -> ${output}`);
+  const payload = `${JSON.stringify(pricing, null, 2)}\n`;
+  fs.writeFileSync(output, payload);
+  const publicOutput = path.join(__dirname, '..', 'public', 'data', 'fallback.json');
+  fs.mkdirSync(path.dirname(publicOutput), { recursive: true });
+  fs.writeFileSync(publicOutput, payload);
+  console.log(`Snapshot ${pricing.meta.levelCount} jenjang -> ${output} + ${publicOutput}`);
   console.log(`Revisi ${pricing.meta.revision}, tahun ${pricing.meta.year}`);
 })().catch((error) => {
   console.error(error);

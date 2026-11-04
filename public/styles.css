@@ -5345,53 +5345,6 @@ body {
   display: block;
 }
 
-.price-card.is-swapping {
-  animation: price-card-enter 0.56s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-amount].is-amount-in {
-  animation: amount-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--amount-delay, 0ms);
-}
-
-#price-value.is-amount-in {
-  animation: total-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--amount-delay, 0ms);
-}
-
-@keyframes price-card-enter {
-  0% {
-    opacity: 0.82;
-    transform: translate3d(var(--swap-x, 0px), 10px, 0) scale(0.995);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes amount-rise {
-  0% {
-    opacity: 0.55;
-    transform: translateY(3px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes total-rise {
-  0% {
-    opacity: 0.4;
-    transform: translateY(24%);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Scroll reveals: directional entrances */
 .js [data-reveal="scale"] {
   opacity: 0;
@@ -5693,5 +5646,122 @@ body {
   .section-label::after,
   .scheme-tabs button.is-active {
     animation: none;
+  }
+}
+
+
+/* Angka harga: elemen tetap, hanya digit yang beranimasi. */
+.scheme-slot {
+  display: flex;
+  align-items: center;
+}
+
+.pay-percent {
+  font-style: normal;
+  font-size: 0.92em;
+  font-weight: 600;
+  color: #866126;
+  white-space: nowrap;
+}
+
+.pay-item.is-dp .pay-percent {
+  color: var(--gold-2);
+}
+
+@media (max-width: 680px) {
+  .pay-item {
+    padding: 6px;
+  }
+
+  .pay-item span {
+    font-size: 9.5px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
+/* Short phones: keep every payment percentage visible */
+@media (max-height: 720px) and (max-width: 680px) {
+  .price-card {
+    padding: 10px 12px;
+  }
+
+  .price-body {
+    gap: 8px;
+    padding-top: 7px;
+  }
+
+  .breakdown-list li,
+  .recurring-list li {
+    padding: 2.5px 0;
+  }
+
+  .installments {
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+
+  .pay-grid {
+    gap: 3px;
+    margin-top: 4px;
+  }
+
+  .pay-item {
+    padding: 4px 3px;
+  }
+
+  .pay-item span {
+    font-size: 8.5px;
+    line-height: 1.2;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .pay-percent {
+    display: block;
+    margin-top: 1px;
+  }
+
+  .pay-item strong {
+    font-size: 9.6px;
+  }
+}
+
+/* Desktop short screens: percentages add a little height to the card. */
+@media (min-width: 681px) and (max-height: 900px) {
+  .pricing {
+    padding-top: 34px;
+    padding-bottom: 32px;
+  }
+
+  .price-head {
+    padding-bottom: 16px;
+  }
+
+  .recurring-card {
+    padding: 8px 12px;
+  }
+
+  .recurring-list li {
+    padding: 3px 0;
+  }
+
+  .installments {
+    margin-top: 8px;
+    padding-top: 7px;
+  }
+}
+
+/* Short laptops: the tabs and price card are enough context; keep the whole panel visible. */
+@media (min-width: 681px) and (max-height: 800px) {
+  .pricing-head {
+    display: none;
+  }
+
+  .pricing {
+    padding-top: 24px;
   }
 }

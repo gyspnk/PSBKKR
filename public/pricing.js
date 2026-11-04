@@ -215,6 +215,14 @@ function parseInstallments(rows) {
 
     if (!items.length) return;
     const dp = items[0];
+    const schemeTotal = total ?? items.reduce((sum, item) => sum + item.amount, 0);
+    if (schemeTotal) {
+      items.forEach((item) => {
+        if (item.percent === null) {
+          item.percent = Math.round((item.amount / schemeTotal) * 1000) / 10;
+        }
+      });
+    }
     const schemeName = dp.percent ? `DP ${dp.percent}%` : `Skema ${schemes.length + 1}`;
     schemes.push({
       id: slug(schemeName) || `skema-${schemes.length + 1}`,
@@ -224,7 +232,8 @@ function parseInstallments(rows) {
     });
   });
 
-  return schemes;
+  // DP 20% sudah tidak ada di dokumen PSB; jangan tampilkan data lama.
+  return schemes.filter((scheme) => !/^dp\s*20\s*%/i.test(scheme.name));
 }
 
 function parseSheet(sheetName, rowsInput) {

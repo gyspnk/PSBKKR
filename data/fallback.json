@@ -4,7 +4,7 @@
     "year": "2027/2028",
     "sourceUrl": "https://docs.google.com/spreadsheets/d/1s7ZDikVp7EdQbaVtmUH-UaM1LWG5mgTc9gkTiLBLpg0/edit?usp=sharing",
     "sheetId": "1s7ZDikVp7EdQbaVtmUH-UaM1LWG5mgTc9gkTiLBLpg0",
-    "revision": "bef14379",
+    "revision": "73111174",
     "levelCount": 5,
     "startingTotal": 1710000,
     "startingLevel": "Playgroup",
@@ -12,7 +12,7 @@
     "freeLevel": "Playgroup",
     "freeTier": "FREE 100%",
     "warnings": [],
-    "fetchedAt": "2026-11-04T05:14:26.512Z",
+    "fetchedAt": "2026-11-04T08:17:47.483Z",
     "stale": false
   },
   "levels": [
@@ -1090,61 +1090,6 @@
               "amount": 1323125,
               "note": "Dibayarkan 3 bulan setelah Pembayaran Uang Muka",
               "percent": 25
-            }
-          ]
-        },
-        {
-          "id": "dp-20",
-          "name": "DP 20%",
-          "total": 5292500,
-          "items": [
-            {
-              "label": "DP (20%)",
-              "amount": 1058500,
-              "note": "Dibayarkan Max 31 Oktober 2026",
-              "percent": 20
-            },
-            {
-              "label": "Cicilan 1 (15%)",
-              "amount": 793875,
-              "note": "Dibayarkan 1 bulan setelah Pembayaran Uang Muka",
-              "percent": 15
-            },
-            {
-              "label": "Cicilan 2 (15%)",
-              "amount": 793875,
-              "note": "Dibayarkan 2 bulan setelah Pembayaran Uang Muka",
-              "percent": 15
-            },
-            {
-              "label": "Cicilan 3 (10%)",
-              "amount": 529250,
-              "note": "Dibayarkan 3 bulan setelah Pembayaran Uang Muka",
-              "percent": 10
-            },
-            {
-              "label": "Cicilan 4 (10%)",
-              "amount": 529250,
-              "note": "Dibayarkan 4 bulan setelah Pembayaran Uang Muka",
-              "percent": 10
-            },
-            {
-              "label": "Cicilan 5 (10%)",
-              "amount": 529250,
-              "note": "Dibayarkan 5 bulan setelah Pembayaran Uang Muka",
-              "percent": 10
-            },
-            {
-              "label": "Cicilan 6 (10%)",
-              "amount": 529250,
-              "note": "Dibayarkan 6 bulan setelah Pembayaran Uang Muka",
-              "percent": 10
-            },
-            {
-              "label": "Cicilan 7 (10%)",
-              "amount": 529250,
-              "note": "Dibayarkan 7 bulan setelah Pembayaran Uang Muka",
-              "percent": 10
             }
           ]
         }

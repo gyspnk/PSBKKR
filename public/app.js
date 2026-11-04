@@ -23,11 +23,12 @@
     schemeId: null,
     loading: false,
     connectionLost: false,
-    swapDirection: 0,
   };
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+  let priceLiveTimer = 0;
 
   const el = {
     levelsGrid: $('#levels-grid'),
@@ -36,6 +37,7 @@
     tierSelect: $('#tier-select'),
     tierHint: $('#tier-hint'),
     priceCard: $('#price-card'),
+    priceLive: $('#price-live'),
     toast: $('#toast'),
     heroFreePrice: $('#hero-free-price'),
     heroFreeMeta: $('#hero-free-meta'),
@@ -69,6 +71,10 @@
     if (!Number.isFinite(Number(amount))) return '—';
     if (Number(amount) === 0) return free;
     return idr.format(Number(amount));
+  }
+
+  function reduceMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
   function localDateKey(date = new Date()) {
@@ -239,127 +245,267 @@
     }
   }
 
-  function breakdownMarkup(tier) {
-    return (tier.breakdown || [])
-      .map((row, index) => `<li><span>${row.label.replace(/\+/g, '\u00A0+\u00A0')}</span><strong data-amount="${row.amount}" data-amount-key="breakdown-${index}">${money(row.amount, { free: 'FREE' })}</strong></li>`)
-      .join('');
-  }
-
-  function recurringMarkup(level) {
-    if (!level.recurring || !level.recurring.length) {
-      return '<li class="is-empty"><span>Biaya berulang</span><strong>—</strong></li>';
+  function percentText(item, scheme) {
+    let percent = item.percent !== null && item.percent !== undefined && Number.isFinite(Number(item.percent)) ? Number(item.percent) : null;
+    if (percent === null && scheme && Number(scheme.total)) {
+      percent = (Number(item.amount) / Number(scheme.total)) * 100;
     }
-    return level.recurring
-      .map(
-        (row, index) => `<li><span>${row.label}<small>${row.period === 'sekali' ? 'sekali\u00A0bayar' : `per\u00A0${row.period}`}</small></span><strong data-amount="${row.amount}" data-amount-key="recurring-${index}">${money(row.amount)}</strong></li>`
-      )
-      .join('');
+    if (percent === null) return '';
+    const rounded = Math.round(percent * 10) / 10;
+    return `(${Number.isInteger(rounded) ? rounded : rounded.toFixed(1).replace('.', ',')}%)`;
   }
 
-  function schemeMarkup(level) {
-    if (!level.installments || !level.installments.length) return '';
-    const scheme = activeScheme();
-    if (!scheme) return '';
-    const buttons =
-      level.installments.length > 1
-        ? `<div class="scheme-tabs" role="tablist" aria-label="Pilih skema cicilan">
-            ${level.installments
-              .map(
-                (item) =>
-                  `<button type="button" role="tab" aria-selected="${item.id === scheme.id}" class="${item.id === scheme.id ? 'is-active' : ''}" data-scheme="${item.id}">${item.name}</button>`
-              )
-              .join('')}
-          </div>`
-        : `<span class="scheme-label">${scheme.name}</span>`;
+  function payLabelMarkup(item, scheme) {
+    const label = String(item.label || 'Pembayaran').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+    const percent = percentText(item, scheme);
+    return `${label}${percent ? ` <em class="pay-percent">${percent}</em>` : ''}`;
+  }
 
-    const payments = (scheme.items || [])
-      .map(
-        (item, index) =>
-          `<div class="pay-item" title="${item.note || ''}"><span>${item.label.replace(/\s*\([^)]*\)\s*/g, ' ').trim()}</span><strong data-amount="${item.amount}" data-amount-key="pay-${scheme.id}-${index}">${money(item.amount)}</strong></div>`
-      )
-      .join('');
-
+  function priceSkeleton() {
     return `
-      <div class="installments">
-        <div class="price-section-head">
-          <h4>Cicilan</h4>
-          ${buttons}
-        </div>
-        <div class="pay-grid">${payments}</div>
-        <p class="installment-note"><a href="https://wa.me/6289639222480?text=Halo%20admissions%20Kanaan%20Kubu%20Raya%2C%20saya%20ingin%20bertanya%20tentang%20cicilan%20custom%20PSB%202027%2F2028." target="_blank" rel="noopener">Cicilan custom via WhatsApp &rarr;</a></p>
-      </div>`;
-  }
-
-  function renderPriceDetail(animate = true, direction = 0) {
-    if (!el.priceCard) return;
-    const level = activeLevel();
-    const tier = activeTier();
-    if (!level || !tier) return;
-
-    const isFree = tier.uangPangkal && tier.uangPangkal.amount === 0;
-    const displayName = isFree ? 'FREE 100%' : tier.name;
-
-    el.priceCard.setAttribute('aria-busy', 'false');
-    el.priceCard.innerHTML = `
       <div class="price-head">
         <div class="price-title">
-          <span class="price-eyebrow">${level.name} · PSB ${state.data.meta.year}</span>
-          <h3>${displayName}</h3>
-          <div class="price-badges">
-            ${badgeMarkup(tier)}
-            ${savingsMarkup(tier)}
-          </div>
+          <span class="price-eyebrow" data-price="eyebrow"></span>
+          <h3 data-price="title"></h3>
+          <div class="price-badges" data-price="badges"></div>
         </div>
         <div class="price-total">
           <span>Total biaya awal</span>
-          <div class="price-value-wrap"><strong id="price-value" data-amount="${tier.total}" data-amount-key="total">${money(tier.total)}</strong></div>
-          <small>${(tier.breakdown || []).length} komponen awal</small>
+          <div class="price-value-wrap"><strong id="price-value" data-amount data-amount-key="total"></strong></div>
+          <small data-price="components"></small>
         </div>
       </div>
       <div class="price-body">
         <div class="breakdown">
           <div class="price-section-head"><h4>Rincian awal</h4><span>Dibayar sekali</span></div>
-          <ul class="breakdown-list">${breakdownMarkup(tier)}</ul>
+          <ul class="breakdown-list" data-list="breakdown"></ul>
         </div>
         <div class="recurring-card">
           <div class="price-section-head"><h4>Biaya lainnya</h4><span>Sesuai periode</span></div>
-          <ul class="recurring-list">${recurringMarkup(level)}</ul>
+          <ul class="recurring-list" data-list="recurring"></ul>
         </div>
       </div>
-      ${schemeMarkup(level)}`;
-
-    if (animate) animatePriceChange(direction);
+      <div class="installments" data-installments hidden>
+        <div class="price-section-head">
+          <h4>Cicilan</h4>
+          <div class="scheme-slot" data-price="schemes"></div>
+        </div>
+        <div class="pay-grid" data-list="payments"></div>
+        <p class="installment-note"><a href="https://wa.me/6289639222480?text=Halo%20admissions%20Kanaan%20Kubu%20Raya%2C%20saya%20ingin%20bertanya%20tentang%20cicilan%20custom%20PSB%202027%2F2028." target="_blank" rel="noopener">Cicilan custom via WhatsApp &rarr;</a></p>
+      </div>`;
   }
 
-  let priceMotionTimer = 0;
+  function trimChildren(parent, count) {
+    while (parent.children.length > count) parent.lastElementChild.remove();
+  }
 
-  function animatePriceChange(direction = 0) {
-    if (!el.priceCard) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
+  function ensureChild(parent, index, tagName) {
+    while (parent.children.length <= index) parent.appendChild(document.createElement(tagName));
+    return parent.children[index];
+  }
 
-    window.clearTimeout(priceMotionTimer);
-    el.priceCard.classList.remove('is-swapping');
-    el.priceCard.style.setProperty('--swap-x', `${direction * 22}px`);
-    void el.priceCard.offsetWidth;
-    el.priceCard.classList.add('is-swapping');
+  function stopNumberMotion(node) {
+    node._motionToken = (node._motionToken || 0) + 1;
+  }
 
-    const nodes = $$('[data-amount]', el.priceCard);
-    nodes.forEach((node, index) => {
-      node.style.setProperty('--amount-delay', `${Math.min(160, index * 12)}ms`);
-      node.classList.add('is-amount-in');
-    });
-
-    priceMotionTimer = window.setTimeout(() => {
-      el.priceCard.classList.remove('is-swapping');
-      nodes.forEach((node) => {
-        node.classList.remove('is-amount-in');
-        node.style.removeProperty('--amount-delay');
+  function scrambleNumber(node, target, previous) {
+    if (!target || reduceMotion()) {
+      node.textContent = target;
+      return;
+    }
+    const token = node._motionToken;
+    const chars = Array.from(target);
+    const digitIndexes = chars.map((char, index) => (/\d/.test(char) ? index : -1)).filter((index) => index >= 0);
+    if (!digitIndexes.length) {
+      node.textContent = target;
+      return;
+    }
+    const start = performance.now();
+    const delay = 70;
+    const duration = 500;
+    const tick = (now) => {
+      if (node._motionToken !== token) return;
+      const elapsed = now - start;
+      if (elapsed < delay) {
+        node.textContent = previous;
+        requestAnimationFrame(tick);
+        return;
+      }
+      const progress = Math.min(1, (elapsed - delay) / duration);
+      const resolved = Math.floor(progress * digitIndexes.length);
+      let output = '';
+      chars.forEach((char, index) => {
+        if (!/\d/.test(char)) {
+          output += char;
+          return;
+        }
+        output += digitIndexes.indexOf(index) < resolved ? char : String(Math.floor(Math.random() * 10));
       });
-    }, 980);
+      node.textContent = output;
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        node.textContent = target;
+      }
+    };
+    requestAnimationFrame(tick);
   }
 
-  function renderAll(animate = true, direction = 0) {
+  function setAmount(node, amount, { animate = false } = {}) {
+    if (!node) return;
+    stopNumberMotion(node);
+    const value = Number.isFinite(Number(amount)) ? String(Number(amount)) : '';
+    const previousValue = node.dataset.amountValue;
+    const target = money(amount, { free: 'FREE' });
+    node.dataset.amount = value;
+    node.dataset.amountValue = value;
+    if (animate && previousValue && previousValue !== value && !reduceMotion()) {
+      scrambleNumber(node, target, node.textContent || money(previousValue));
+    } else {
+      node.textContent = target;
+    }
+  }
+
+  function syncBreakdown(tier, animate) {
+    const list = $('[data-list="breakdown"]', el.priceCard);
+    const rows = tier.breakdown || [];
+    trimChildren(list, rows.length);
+    rows.forEach((row, index) => {
+      const item = ensureChild(list, index, 'li');
+      let label = item.querySelector('span');
+      if (!label) {
+        label = document.createElement('span');
+        item.appendChild(label);
+      }
+      let amount = item.querySelector('strong');
+      if (!amount) {
+        amount = document.createElement('strong');
+        item.appendChild(amount);
+      }
+      label.textContent = row.label.replace(/\+/g, '\u00A0+\u00A0');
+      setAmount(amount, row.amount, { animate });
+    });
+  }
+
+  function syncRecurring(level, animate) {
+    const list = $('[data-list="recurring"]', el.priceCard);
+    const rows = level.recurring && level.recurring.length
+      ? level.recurring
+      : [{ label: 'Biaya berulang', amount: null, period: null }];
+    trimChildren(list, rows.length);
+    rows.forEach((row, index) => {
+      const item = ensureChild(list, index, 'li');
+      item.classList.toggle('is-empty', !row.amount && !row.period);
+      let label = item.querySelector('span');
+      if (!label) {
+        label = document.createElement('span');
+        item.appendChild(label);
+      }
+      let amount = item.querySelector('strong');
+      if (!amount) {
+        amount = document.createElement('strong');
+        item.appendChild(amount);
+      }
+      const period = row.period
+        ? `<small>${row.period === 'sekali' ? 'sekali\u00A0bayar' : `per\u00A0${row.period}`}</small>`
+        : '';
+      label.innerHTML = `${row.label}${period}`;
+      setAmount(amount, row.amount, { animate });
+    });
+  }
+
+  function syncSchemes(level, scheme) {
+    const slot = $('[data-price="schemes"]', el.priceCard);
+    if (!slot) return;
+    const signature = level.installments.map((item) => `${item.id}:${item.name}`).join('|');
+    if (slot.dataset.signature !== signature) {
+      slot.dataset.signature = signature;
+      slot.innerHTML = level.installments.length > 1
+        ? `<div class="scheme-tabs" role="tablist" aria-label="Pilih skema cicilan">${level.installments
+            .map(
+              (item) =>
+                `<button type="button" role="tab" aria-selected="${item.id === scheme.id}" class="${item.id === scheme.id ? 'is-active' : ''}" data-scheme="${item.id}">${item.name}</button>`
+            )
+            .join('')}</div>`
+        : `<span class="scheme-label">${scheme.name}</span>`;
+    }
+    $$('[data-scheme]', slot).forEach((button) => {
+      const active = button.dataset.scheme === scheme.id;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-selected', String(active));
+    });
+    const label = $('.scheme-label', slot);
+    if (label) label.textContent = scheme.name;
+  }
+
+  function syncInstallments(level, scheme, animate) {
+    const box = $('[data-installments]', el.priceCard);
+    if (!box) return;
+    if (!scheme) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    syncSchemes(level, scheme);
+    const grid = $('[data-list="payments"]', box);
+    const items = scheme.items || [];
+    trimChildren(grid, items.length);
+    items.forEach((item, index) => {
+      const node = ensureChild(grid, index, 'div');
+      node.className = 'pay-item';
+      if (index === 0) node.classList.add('is-dp');
+      node.title = item.note || '';
+      let label = node.querySelector('span');
+      if (!label) {
+        label = document.createElement('span');
+        node.appendChild(label);
+      }
+      let amount = node.querySelector('strong');
+      if (!amount) {
+        amount = document.createElement('strong');
+        node.appendChild(amount);
+      }
+      label.innerHTML = payLabelMarkup(item, scheme);
+      setAmount(amount, item.amount, { animate });
+    });
+  }
+
+  function renderPriceDetail(animate = true) {
+    if (!el.priceCard) return;
+    const level = activeLevel();
+    const tier = activeTier();
+    if (!level || !tier) return;
+
+    const fresh = !el.priceCard.querySelector('[data-price="title"]');
+    if (fresh) el.priceCard.innerHTML = priceSkeleton();
+
+    const isFree = tier.uangPangkal && tier.uangPangkal.amount === 0;
+    const displayName = isFree ? 'FREE 100%' : tier.name;
+    const eyebrow = $('[data-price="eyebrow"]', el.priceCard);
+    const title = $('[data-price="title"]', el.priceCard);
+    const badges = $('[data-price="badges"]', el.priceCard);
+    const components = $('[data-price="components"]', el.priceCard);
+
+    if (eyebrow) eyebrow.textContent = `${level.name} · PSB ${state.data.meta.year}`;
+    if (title) title.textContent = displayName;
+    if (badges) badges.innerHTML = `${badgeMarkup(tier)}${savingsMarkup(tier)}`;
+    if (components) components.textContent = `${(tier.breakdown || []).length} komponen awal`;
+
+    el.priceCard.setAttribute('aria-busy', 'false');
+    setAmount($('#price-value', el.priceCard), tier.total, { animate });
+    syncBreakdown(tier, animate);
+    syncRecurring(level, animate);
+    syncInstallments(level, activeScheme(), animate);
+
+    window.clearTimeout(priceLiveTimer);
+    priceLiveTimer = window.setTimeout(() => {
+      if (el.priceLive) {
+        el.priceLive.textContent = `${level.name}, ${displayName}. Total biaya awal ${money(tier.total)}.`;
+      }
+    }, reduceMotion() ? 0 : 620);
+  }
+
+  function renderAll(animate = true) {
     if (!state.data) return;
     const level = activeLevel();
     if (!level) return;
@@ -373,17 +519,14 @@
     renderLevels();
     renderLevelTabs();
     renderTierChips();
-    renderPriceDetail(animate, direction);
+    renderPriceDetail(animate);
   }
 
   function selectLevel(levelId) {
     if (!state.data || state.levelId === levelId) return;
     const previousTier = activeTier();
-    const previousIndex = state.data.levels.findIndex((item) => item.id === state.levelId);
     const level = state.data.levels.find((item) => item.id === levelId);
     if (!level) return;
-    const nextIndex = state.data.levels.findIndex((item) => item.id === levelId);
-    const direction = nextIndex === previousIndex ? 0 : nextIndex > previousIndex ? 1 : -1;
 
     state.levelId = levelId;
     state.tierId = level.tiers.find((tier) => tier.name === previousTier?.name)?.id || defaultTierForLevel(level)?.id;
@@ -396,7 +539,7 @@
     });
     renderLevelTabs();
     renderTierChips();
-    renderPriceDetail(true, direction);
+    renderPriceDetail(true);
   }
 
   function selectTier(tierId) {
