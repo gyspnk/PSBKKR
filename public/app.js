@@ -571,9 +571,30 @@
     window.addEventListener('resize', onScroll, { passive: true });
   }
 
+  function setupButtonFx() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.addEventListener('pointerdown', (event) => {
+      if (reduce.matches) return;
+      const control = event.target.closest('button, .btn');
+      if (!control || control.disabled || control.getAttribute('aria-disabled') === 'true') return;
+      const rect = control.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 2;
+      const ripple = document.createElement('span');
+      ripple.className = 'btn-ripple';
+      ripple.setAttribute('aria-hidden', 'true');
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+      control.appendChild(ripple);
+      window.setTimeout(() => ripple.remove(), 650);
+    });
+  }
+
   function boot() {
     updateWaLinks();
     setupReveal();
+    setupButtonFx();
     bindEvents();
     onScroll();
     load({ initial: true });

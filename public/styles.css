@@ -311,6 +311,7 @@ figure {
 }
 
 .nav-toggle {
+  overflow: hidden;
   display: none;
   width: 42px;
   height: 42px;
@@ -5146,5 +5147,128 @@ body {
   .installments {
     margin-top: 6px;
     padding-top: 6px;
+  }
+}
+
+/* Button motion layer: every control gets hover, press and focus feedback */
+:where(button, .btn) {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -70%;
+  width: 45%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  pointer-events: none;
+  transition: left 0.55s var(--ease);
+}
+
+.btn:hover::after {
+  left: 130%;
+}
+
+.nav-toggle {
+  transition: transform 0.28s var(--ease), background 0.28s ease,
+    border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.nav-toggle:hover {
+  transform: scale(1.07);
+  border-color: var(--gold);
+  background: rgba(201, 163, 99, 0.12);
+}
+
+.nav-toggle:active {
+  transform: scale(0.94);
+}
+
+.level-tabs button,
+.tier-chips button,
+.scheme-tabs button {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    transform 0.25s var(--ease), box-shadow 0.25s ease;
+}
+
+.level-tabs button:hover {
+  transform: translateY(-1px);
+}
+
+.level-tabs button:hover:not(.is-active) {
+  background: rgba(251, 243, 230, 0.08);
+}
+
+.tier-chips button:hover,
+.scheme-tabs button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -10px rgba(8, 37, 45, 0.6);
+}
+
+.level-tabs button:active,
+.tier-chips button:active,
+.scheme-tabs button:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+:where(button, .btn, .level-card, .tier-select):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.tier-select {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease);
+}
+
+.tier-select:hover {
+  border-color: rgba(20, 107, 126, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: currentColor;
+  opacity: 0.22;
+  transform: scale(0);
+  animation: btn-ripple 0.6s ease-out forwards;
+  z-index: 0;
+}
+
+@keyframes btn-ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::after,
+  .btn-ripple {
+    display: none;
+  }
+
+  .nav-toggle,
+  .level-tabs button,
+  .tier-chips button,
+  .scheme-tabs button,
+  .tier-select {
+    transition-duration: 0.01ms;
   }
 }
