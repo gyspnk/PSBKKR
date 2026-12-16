@@ -4,7 +4,7 @@
     "year": "2027/2028",
     "sourceUrl": "https://docs.google.com/spreadsheets/d/1s7ZDikVp7EdQbaVtmUH-UaM1LWG5mgTc9gkTiLBLpg0/edit?usp=sharing",
     "sheetId": "1s7ZDikVp7EdQbaVtmUH-UaM1LWG5mgTc9gkTiLBLpg0",
-    "revision": "73111174",
+    "revision": "6ab754b2",
     "levelCount": 5,
     "startingTotal": 1710000,
     "startingLevel": "Playgroup",
@@ -12,7 +12,7 @@
     "freeLevel": "Playgroup",
     "freeTier": "FREE 100%",
     "warnings": [],
-    "fetchedAt": "2026-11-04T08:17:47.483Z",
+    "fetchedAt": "2026-12-16T01:07:37.915Z",
     "stale": false
   },
   "levels": [
@@ -235,29 +235,29 @@
         {
           "id": "dp-30",
           "name": "DP 30%",
-          "total": 4510000,
+          "total": 5210000,
           "items": [
             {
               "label": "DP (30%)",
-              "amount": 1353000,
+              "amount": 1563000,
               "note": "Dibayarkan Max 31 Oktober 2026",
               "percent": 30
             },
             {
               "label": "Cicilan 1 (20%)",
-              "amount": 902000,
+              "amount": 1042000,
               "note": "Dibayarkan 1 bulan setelah Pembayaran Uang Muka",
               "percent": 20
             },
             {
               "label": "Cicilan 2 (25%)",
-              "amount": 1127500,
+              "amount": 1302500,
               "note": "Dibayarkan 2 bulan setelah Pembayaran Uang Muka",
               "percent": 25
             },
             {
               "label": "Cicilan 3 (25%)",
-              "amount": 1127500,
+              "amount": 1302500,
               "note": "Dibayarkan 3 bulan setelah Pembayaran Uang Muka",
               "percent": 25
             }
@@ -416,29 +416,29 @@
         {
           "id": "dp-30",
           "name": "DP 30%",
-          "total": 4610000,
+          "total": 5310000,
           "items": [
             {
               "label": "DP (30%)",
-              "amount": 1383000,
+              "amount": 1593000,
               "note": "Dibayarkan Max 31 Oktober 2026",
               "percent": 30
             },
             {
               "label": "Cicilan 1 (20%)",
-              "amount": 922000,
+              "amount": 1062000,
               "note": "Dibayarkan 1 bulan setelah Pembayaran Uang Muka",
               "percent": 20
             },
             {
               "label": "Cicilan 2 (25%)",
-              "amount": 1152500,
+              "amount": 1327500,
               "note": "Dibayarkan 2 bulan setelah Pembayaran Uang Muka",
               "percent": 25
             },
             {
               "label": "Cicilan 3 (25%)",
-              "amount": 1152500,
+              "amount": 1327500,
               "note": "Dibayarkan 3 bulan setelah Pembayaran Uang Muka",
               "percent": 25
             }
@@ -744,29 +744,29 @@
         {
           "id": "dp-30",
           "name": "DP 30%",
-          "total": 5030000,
+          "total": 6440000,
           "items": [
             {
               "label": "DP (30%)",
-              "amount": 1509000,
+              "amount": 1932000,
               "note": "Dibayarkan Max 31 Oktober 2026",
               "percent": 30
             },
             {
               "label": "Cicilan 1 (20%)",
-              "amount": 1006000,
+              "amount": 1288000,
               "note": "Dibayarkan 1 bulan setelah Pembayaran Uang Muka",
               "percent": 20
             },
             {
               "label": "Cicilan 2 (25%)",
-              "amount": 1257500,
+              "amount": 1610000,
               "note": "Dibayarkan 2 bulan setelah Pembayaran Uang Muka",
               "percent": 25
             },
             {
               "label": "Cicilan 3 (25%)",
-              "amount": 1257500,
+              "amount": 1610000,
               "note": "Dibayarkan 3 bulan setelah Pembayaran Uang Muka",
               "percent": 25
             }

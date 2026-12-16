@@ -481,17 +481,21 @@
     if (label) label.textContent = scheme.name;
   }
 
-  function syncInstallments(level, scheme, animate) {
+  function syncInstallments(level, tier, scheme, animate) {
     const box = $('[data-installments]', el.priceCard);
     if (!box) return;
     if (!scheme) {
       box.hidden = true;
       return;
     }
+    const resolved =
+      window.KanaanPricing?.calculateInstallments && tier && Number.isFinite(Number(tier.total))
+        ? window.KanaanPricing.calculateInstallments(scheme, tier.total)
+        : scheme;
     box.hidden = false;
-    syncSchemes(level, scheme);
+    syncSchemes(level, resolved);
     const grid = $('[data-list="payments"]', box);
-    const items = scheme.items || [];
+    const items = resolved.items || [];
     trimChildren(grid, items.length);
     items.forEach((item, index) => {
       const node = ensureChild(grid, index, 'div');
@@ -508,7 +512,7 @@
         amount = document.createElement('strong');
         node.appendChild(amount);
       }
-      label.innerHTML = payLabelMarkup(item, scheme);
+      label.innerHTML = payLabelMarkup(item, resolved);
       setAmount(amount, item.amount, { animate });
     });
   }
@@ -539,7 +543,7 @@
     setAmount($('#price-value', el.priceCard), tier.total, { animate });
     syncBreakdown(tier, animate);
     syncRecurring(level, animate);
-    syncInstallments(level, activeScheme(), animate);
+    syncInstallments(level, tier, activeScheme(), animate);
 
     window.clearTimeout(priceLiveTimer);
     priceLiveTimer = window.setTimeout(() => {

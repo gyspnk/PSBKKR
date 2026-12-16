@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const XLSX = require('xlsx');
-const { parseBuffer, parseAmount } = require('../lib/sheet');
+const { parseBuffer, parseAmount, calculateInstallments } = require('../lib/sheet');
 
 const fixture = fs.readFileSync(path.join(__dirname, 'fixtures', 'psb.xlsx'));
 
@@ -82,4 +82,53 @@ test('a changed cell changes the generated total (live-data contract)', () => {
   const changed = parseBuffer(buffer).levels.find((level) => level.sheetName === 'TK A');
   assert.equal(changed.tiers[0].total, 3710000);
   assert.equal(changed.tiers[0].breakdown.find((fee) => fee.key === 'uangPangkal').amount, 2000000);
+});
+
+test('calculateInstallments adapts SD and SMP schemes to every tier total', () => {
+  const data = pricing();
+  for (const sheetName of ['TK A', 'TK B', 'SD', 'SMP']) {
+    const level = data.levels.find((item) => item.sheetName === sheetName);
+    const scheme = level.installments[0];
+    assert.ok(scheme, `${sheetName} should have an installment scheme`);
+    for (const tier of level.tiers) {
+      const calculated = calculateInstallments(scheme, tier.total);
+      assert.equal(calculated.total, tier.total);
+      const sum = calculated.items.reduce((acc, item) => acc + item.amount, 0);
+      assert.equal(sum, tier.total, `${sheetName} ${tier.name} installment sum must equal tier total`);
+      assert.equal(calculated.items[0].amount, Math.round(tier.total * 0.3));
+    }
+  }
+
+  const sd = data.levels.find((item) => item.sheetName === 'SD');
+  const sdYearEndInternal = sd.tiers.find((tier) => /year end internal/i.test(tier.name));
+  const sdCalc = calculateInstallments(sd.installments[0], sdYearEndInternal.total);
+  assert.deepEqual(
+    sdCalc.items.map((item) => item.amount),
+    [1932000, 1288000, 1610000, 1610000],
+  );
+
+  const smp = data.levels.find((item) => item.sheetName === 'SMP');
+  const smpYearEndInternal = smp.tiers.find((tier) => /year end internal/i.test(tier.name));
+  const smpCalc = calculateInstallments(smp.installments[0], smpYearEndInternal.total);
+  assert.deepEqual(
+    smpCalc.items.map((item) => item.amount),
+    [2010750, 1340500, 1675625, 1675625],
+  );
+});
+
+test('parseInstallments repairs stale sheet installment amounts against Total Biaya', () => {
+  const workbook = XLSX.read(fixture, { type: 'buffer' });
+  // Simulate live SD sheet where Total Biaya was updated to 6,440,000 while DP stayed at 1,509,000.
+  workbook.Sheets.SD.B17 = { t: 'n', v: 6440000 };
+  workbook.Sheets.SD.B18 = { t: 'n', v: 1509000 };
+  workbook.Sheets.SD.B19 = { t: 'n', v: 1288000 };
+  workbook.Sheets.SD.B20 = { t: 'n', v: 1610000 };
+  workbook.Sheets.SD.B21 = { t: 'n', v: 1610000 };
+  const buffer = XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx' });
+  const sd = parseBuffer(buffer).levels.find((level) => level.sheetName === 'SD');
+  assert.equal(sd.installments[0].total, 6440000);
+  assert.deepEqual(
+    sd.installments[0].items.map((item) => item.amount),
+    [1932000, 1288000, 1610000, 1610000],
+  );
 });

@@ -174,6 +174,53 @@ function buildTierLabels(rows, headerIndex, uangPangkalIndex, maxCol) {
   return columns.map((item) => ({ ...item, label: uniqueLabel(item.label, seen) }));
 }
 
+function calculateInstallments(scheme, targetTotal) {
+  if (!scheme || !Array.isArray(scheme.items) || !scheme.items.length) return scheme || null;
+  const total = Number(targetTotal);
+  if (!Number.isFinite(total) || total <= 0) return scheme;
+
+  const baseTotal =
+    Number(scheme.total) ||
+    scheme.items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+
+  const weights = scheme.items.map((item) => {
+    const pct = item.percent !== null && item.percent !== undefined ? Number(item.percent) : NaN;
+    if (Number.isFinite(pct) && pct >= 0) return pct;
+    const amt = Number(item.amount);
+    if (Number.isFinite(amt) && amt >= 0 && baseTotal > 0) return (amt / baseTotal) * 100;
+    return NaN;
+  });
+
+  if (weights.some((weight) => !Number.isFinite(weight))) return scheme;
+  const weightSum = weights.reduce((sum, weight) => sum + weight, 0);
+  if (weightSum <= 0) return scheme;
+
+  const roundedTotal = Math.round(total);
+  let running = 0;
+  const items = scheme.items.map((item, index) => {
+    const isLast = index === scheme.items.length - 1;
+    const amount = isLast
+      ? Math.max(0, roundedTotal - running)
+      : Math.round((roundedTotal * weights[index]) / weightSum);
+    running += amount;
+    const hasPercent =
+      item.percent !== null && item.percent !== undefined && Number.isFinite(Number(item.percent));
+    return {
+      ...item,
+      amount,
+      percent: hasPercent
+        ? Number(item.percent)
+        : Math.round((weights[index] / weightSum) * 1000) / 10,
+    };
+  });
+
+  return {
+    ...scheme,
+    total: roundedTotal,
+    items,
+  };
+}
+
 function parseInstallments(rows) {
   const starts = [];
   rows.forEach((row, index) => {
@@ -224,12 +271,13 @@ function parseInstallments(rows) {
       });
     }
     const schemeName = dp.percent ? `DP ${dp.percent}%` : `Skema ${schemes.length + 1}`;
-    schemes.push({
+    const rawScheme = {
       id: slug(schemeName) || `skema-${schemes.length + 1}`,
       name: schemeName,
-      total,
+      total: schemeTotal || total,
       items,
-    });
+    };
+    schemes.push(schemeTotal ? calculateInstallments(rawScheme, schemeTotal) : rawScheme);
   });
 
   // DP 20% sudah tidak ada di dokumen PSB; jangan tampilkan data lama.
@@ -519,5 +567,6 @@ return {
   buildPricing,
   parseSheet,
   parseAmount,
+  calculateInstallments,
 };
 });
