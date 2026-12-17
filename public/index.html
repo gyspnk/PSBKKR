@@ -26,6 +26,26 @@
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
     </script>
+    <style>
+      #fullscreen-button {
+        position: fixed;
+        right: calc(16px + env(safe-area-inset-right));
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        z-index: 150;
+        width: 46px;
+        height: 46px;
+        padding: 10px;
+        border: 1px solid var(--cream);
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--cream);
+        box-shadow: 0 3px 14px #0003;
+        cursor: pointer;
+      }
+      #fullscreen-button svg { display: block; }
+      .toast.is-visible ~ #fullscreen-button { visibility: hidden; }
+      @media print { #fullscreen-button { display: none; } }
+    </style>
   </head>
   <body>
     <div class="page-progress" aria-hidden="true"><span id="page-progress"></span></div>
@@ -402,6 +422,33 @@
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <button id="fullscreen-button" type="button" aria-label="Masuk layar penuh" title="Masuk layar penuh" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" />
+      </svg>
+    </button>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const request = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (!request || !(document.fullscreenEnabled ?? document.webkitFullscreenEnabled)) return;
+
+        const button = document.getElementById('fullscreen-button');
+        function syncButton() {
+          button.hidden = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        }
+        document.addEventListener('fullscreenchange', syncButton);
+        document.addEventListener('webkitfullscreenchange', syncButton);
+        syncButton();
+        button.addEventListener('click', async () => {
+          try {
+            await request.call(root);
+          } catch {
+            syncButton();
+          }
+        });
+      })();
+    </script>
     <noscript>
       <div class="noscript">Aktifkan JavaScript untuk melihat biaya. Untuk informasi langsung, hubungi <a href="https://wa.me/6289639222480">WhatsApp admissions</a>.</div>
     </noscript>
